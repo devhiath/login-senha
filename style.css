@@ -52,7 +52,9 @@ body {
 
   /* EFEITO DE VIDRO: Desfoca o que está atrás do contêiner. */
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); /* Garante compatibilidade com o navegador Safari. */
+  -webkit-backdrop-filter: blur(
+    10px
+  ); /* Garante compatibilidade com o navegador Safari. */
 
   /* Espaçamento interno de 40px em todos os lados. */
   padding: 40px;
@@ -124,7 +126,11 @@ body {
   padding: 15px;
   border: none; /* Remove a borda padrão. */
   border-radius: 8px;
-  background: linear-gradient(90deg, #007bff, #00d1ff); /* Fundo com gradiente de cores. */
+  background: linear-gradient(
+    90deg,
+    #007bff,
+    #00d1ff
+  ); /* Fundo com gradiente de cores. */
   color: white;
   font-family: "Orbitron", sans-serif;
   font-size: 18px;
@@ -185,4 +191,37 @@ body {
 /* Adiciona um pequeno espaço à direita do checkbox. */
 .login-container .options input[type="checkbox"] {
   margin-right: 8px;
+}
+
+/* ==========================================================================
+   6. ESTILOS PARA JAVASCRIPT
+   ========================================================================== */
+
+/* Estilo para a mensagem de erro que aparecerá via JavaScript */
+/* Estilos para as mensagens de feedback */
+.message {
+  font-weight: bold;
+  margin-bottom: 15px;
+  min-height: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  display: none; /* Começa escondido */
+}
+
+.message.error {
+  display: block; /* Torna visível */
+  color: #f1c0c0;
+  background-color: rgba(255, 77, 77, 0.2);
+}
+
+.message.success {
+  display: block; /* Torna visível */
+  color: #c0f1c3;
+  background-color: rgba(77, 255, 92, 0.2);
+}
+
+/* Estilo para a borda do input com erro */
+.input-error {
+  border-color: #ff4d4d !important; /* !important para sobrescrever outras regras */
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.5) !important;
 }
