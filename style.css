@@ -1,0 +1,188 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E DE FUNDO
+   ========================================================================== */
+
+/* Importa a fonte 'Orbitron' do Google Fonts para um estilo futurista. */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap");
+
+/* Estiliza o corpo (body) da página inteira. */
+body {
+  /* Define a família da fonte principal para toda a página. */
+  font-family: "Orbitron", sans-serif;
+
+  /* Define a imagem de fundo da página. */
+  background-image: url("https://images.pexels.com/photos/176851/pexels-photo-176851.jpeg");
+
+  /* Garante que a imagem de fundo cubra toda a área disponível. */
+  background-size: cover;
+
+  /* Centraliza a imagem de fundo. */
+  background-position: center;
+
+  /* Mantém a imagem de fundo fixa enquanto a página rola (efeito parallax). */
+  background-attachment: fixed;
+
+  /* Define a cor padrão do texto para um cinza claro, para bom contraste. */
+  color: #e0e0e0;
+
+  /* ATIVA O FLEXBOX: Essencial para centralizar o conteúdo. */
+  display: flex;
+
+  /* Centraliza o conteúdo horizontalmente (no eixo X). */
+  justify-content: center;
+
+  /* Centraliza o conteúdo verticalmente (no eixo Y). */
+  align-items: center;
+
+  /* Faz o body ocupar 100% da altura da tela do navegador. */
+  height: 100vh;
+
+  /* Remove qualquer margem padrão que o navegador possa aplicar. */
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. CAIXA DE LOGIN E SEUS ELEMENTOS
+   ========================================================================== */
+
+/* Estilo do contêiner principal que envolve o formulário. */
+.login-container {
+  /* Fundo escuro com 80% de opacidade (o 'a' em rgba é o canal alfa/transparência). */
+  background: rgba(10, 25, 47, 0.8);
+
+  /* EFEITO DE VIDRO: Desfoca o que está atrás do contêiner. */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Garante compatibilidade com o navegador Safari. */
+
+  /* Espaçamento interno de 40px em todos os lados. */
+  padding: 40px;
+
+  /* Deixa as bordas do contêiner arredondadas. */
+  border-radius: 15px;
+
+  /* Borda sutil com cor azul neon e baixa opacidade. */
+  border: 1px solid rgba(0, 209, 255, 0.2);
+
+  /* Sombra externa para dar um efeito de "brilho" (glow) azul neon. */
+  box-shadow: 0 0 25px rgba(0, 209, 255, 0.3);
+
+  /* Define uma largura fixa para a caixa de login. */
+  width: 380px;
+
+  /* Centraliza todo o texto e elementos inline dentro da caixa. */
+  text-align: center;
+}
+
+/* Estilo para o ícone (SVG) que serve como logo. */
+.logo {
+  /* Adiciona um espaço abaixo do logo. */
+  margin-bottom: 20px;
+}
+
+/* Estilo para o subtítulo "Login". */
+.login-container h2 {
+  margin-bottom: 30px;
+  color: #00d1ff; /* Cor azul neon. */
+  font-weight: 700; /* Deixa a fonte em negrito. */
+  text-transform: uppercase; /* Transforma todo o texto para maiúsculas. */
+}
+
+/* ==========================================================================
+   3. CAMPOS DO FORMULÁRIO (INPUTS)
+   ========================================================================== */
+
+/* Estilo aplicado tanto ao campo de texto (usuário) quanto ao de senha. */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  width: 100%; /* Faz os campos ocuparem toda a largura da caixa. */
+  padding: 15px; /* Espaçamento interno. */
+  margin-bottom: 20px; /* Espaço abaixo de cada campo. */
+  border: 1px solid rgba(0, 209, 255, 0.3);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.3); /* Fundo preto semi-transparente. */
+  color: #fff; /* Cor do texto digitado (branco). */
+  font-family: "Orbitron", sans-serif; /* Garante que a fonte seja a mesma. */
+  font-size: 16px;
+  box-sizing: border-box; /* Evita que padding e border alterem a largura total. */
+  transition: all 0.3s ease; /* Efeito de transição suave para outras interações. */
+}
+
+/* Efeito aplicado quando um campo de input está em foco (selecionado). */
+.login-container input:focus {
+  outline: none; /* Remove a borda azul padrão que o navegador adiciona. */
+  border-color: #00d1ff; /* Deixa a borda com a cor neon principal. */
+  box-shadow: 0 0 15px rgba(0, 209, 255, 0.5); /* Adiciona um brilho mais forte. */
+}
+
+/* ==========================================================================
+   4. BOTÃO PRINCIPAL
+   ========================================================================== */
+
+/* Estilo do botão "Entrar". */
+.login-container button {
+  width: 100%;
+  padding: 15px;
+  border: none; /* Remove a borda padrão. */
+  border-radius: 8px;
+  background: linear-gradient(90deg, #007bff, #00d1ff); /* Fundo com gradiente de cores. */
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer; /* Muda o cursor do mouse para uma "mãozinha". */
+  margin-top: 10px;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+  transition: all 0.3s ease; /* Adiciona uma transição suave para o efeito hover. */
+}
+
+/* Efeito para quando o mouse passa por cima do botão. */
+.login-container button:hover {
+  transform: translateY(-3px); /* Move o botão 3 pixels para cima. */
+  box-shadow: 0 0 25px rgba(0, 209, 255, 0.8); /* Aumenta o brilho da sombra. */
+}
+
+/* ==========================================================================
+   5. OPÇÕES, LINKS E CORREÇÕES
+   ========================================================================== */
+
+/* Estilo do contêiner que agrupa "Lembrar de mim" e "Esqueceu a senha?". */
+.login-container .options {
+  display: flex;
+  justify-content: space-between; /* Coloca um item no início e outro no fim. */
+  align-items: center; /* Alinha os itens verticalmente ao centro. */
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Estilo para todos os links (tags <a>). */
+.login-container a {
+  text-decoration: none; /* Remove o sublinhado padrão dos links. */
+  color: #00d1ff;
+  transition: color 0.3s ease; /* Transição suave para a cor ao passar o mouse. */
+}
+
+/* Efeito para quando o mouse passa por cima de um link. */
+.login-container a:hover {
+  color: #fff; /* Muda a cor do texto para branco. */
+  text-decoration: underline; /* Adiciona o sublinhado de volta. */
+}
+
+/* Estilo para o parágrafo final "Não tem uma conta?". */
+.login-container p {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* --- Bloco de Correção do Alinhamento do Checkbox --- */
+
+/* Seleciona o primeiro <div> dentro de .options para alinhar o checkbox e o texto. */
+.login-container .options > div:first-child {
+  display: flex;
+  align-items: center;
+}
+
+/* Adiciona um pequeno espaço à direita do checkbox. */
+.login-container .options input[type="checkbox"] {
+  margin-right: 8px;
+}
